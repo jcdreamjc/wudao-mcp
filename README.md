@@ -181,7 +181,7 @@ Not a fit: long-horizon historical warehouses and factor research (Tushare or a 
 ## Directories
 
 - Official MCP Registry: `io.github.jcdreamjc/wudao-mcp`
-- [ModelScope](https://www.modelscope.cn/mcp/servers/quicktiny/wudao-a-share-stock-data-mcp) · [Glama](https://glama.ai/mcp/servers/jcdreamjc/wudao-mcp) · [LobeHub](https://lobehub.com/zh/mcp/jcdreamjc-wudao-mcp) · [MCP.so](https://chat.mcp.so/server/wudao-a-share-stock-data-mcp/quicktiny)
+- [ModelScope](https://www.modelscope.cn/mcp/servers/quicktiny/wudao-a-share-stock-data-mcp) · [Glama](https://glama.ai/mcp/connectors/io.github.jcdreamjc/wudao-mcp) · [LobeHub](https://lobehub.com/zh/mcp/jcdreamjc-wudao-mcp) · [MCP.so](https://chat.mcp.so/server/wudao-a-share-stock-data-mcp/quicktiny)
 
 Directory pages may lag; the manifest and this README are current.
 
