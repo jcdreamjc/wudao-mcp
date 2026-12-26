@@ -103,9 +103,14 @@ def wudao(codes, dates):
             issues.append("provider_quality_warning")
         items.append({"code": item.get("stock", {}).get("code"), "rows": rows, "issues": issues})
     codes_match = len(items) == len(codes) and sorted(item["code"] for item in items if item["code"]) == sorted(codes)
-    top_warning = any(structured.get(key) or data.get(key) for key in ("qualityWarnings", "partialErrors"))
+    meta = structured.get("meta") or {}
+    warnings = sorted({str(w) for scope in (structured, data, meta)
+                       for w in (scope.get("qualityWarnings") or [])})
+    top_warning = bool(warnings or any(scope.get("partialErrors") for scope in (structured, data, meta))
+                       or (meta.get("quality") or {}).get("warnings")
+                       or data.get("hasMore") or data.get("omittedCodes"))
     return {"status": "passed" if codes_match and not top_warning and all(not item["issues"] for item in items) else "check_failed",
-            "request": arguments, "codesMatch": codes_match, "providerWarning": top_warning, "items": items}
+            "request": arguments, "codesMatch": codes_match, "providerWarning": top_warning, "qualityWarnings": warnings, "items": items}
 
 
 def akshare_worker(code, dates):

@@ -1,4 +1,7 @@
+import os
 import unittest
+from unittest.mock import patch
+import check_sources
 from check_sources import compare, date_text, validate
 
 
@@ -6,6 +9,24 @@ class SourceCheckTests(unittest.TestCase):
     def setUp(self):
         self.dates = ["2026-09-15"]
         self.row = {"date": self.dates[0], "open": 10, "high": 12, "low": 9, "close": 11}
+
+    def test_meta_truncation_does_not_pass_with_otherwise_complete_prices(self):
+        def fetch(method, *args, **kwargs):
+            if method == "initialize":
+                return {"protocolVersion": "2025-03-26"}
+            if method == "tools/list":
+                return {"tools": [{"name": "kline", "annotations": {"readOnlyHint": True}}]}
+            if method == "tools/call":
+                item = {"stock": {"code": "600001"}, "adjust": "none", "rows": [self.row]}
+                return {"structuredContent": {"success": True, "data": {"items": [item]},
+                        "meta": {"qualityWarnings": ["response_truncated"]}}}
+
+        with patch.dict(os.environ, {"WUDAO_API_KEY": "fixture"}), patch.object(check_sources, "MCP") as mock:
+            mock.return_value.request.side_effect = fetch
+            observed = check_sources.wudao(["600001"], self.dates)
+        self.assertEqual(observed["status"], "check_failed")
+        self.assertTrue(observed["providerWarning"])
+        self.assertIn("response_truncated", observed["qualityWarnings"])
 
     def test_valid(self):
         self.assertEqual(validate([self.row], self.dates), [])

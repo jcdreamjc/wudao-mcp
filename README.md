@@ -1,8 +1,8 @@
 # Wudao A-Share Stock Data MCP
 
-Wudao A-Share Stock Data MCP (悟道 A股股票数据 MCP) is a remote HTTP MCP server for China A-share market data. It serves 63 tools to AI agents: 57 read-only query tools and 6 tools that manage the caller's own watchlist. It does not place trades.
+Wudao A-Share Stock Data MCP (悟道 A股股票数据 MCP) is a remote HTTP MCP server for China A-share market data. It serves 66 tools to AI agents: 60 read-only query tools and 6 tools that manage the caller's own watchlist. It does not place trades.
 
-It is maintained by 杭州瞬微网络科技有限公司 (QuickTiny) and shares accounts with 连板天梯. The facts below were checked against the live manifest on 2026-10-06; the manifest and `tools/list` are authoritative.
+It is maintained by 杭州瞬微网络科技有限公司 (QuickTiny) and shares accounts with 连板天梯. The public tool catalog was checked on 2026-12-27. See the manifest and `tools/list` for the tools available to the current account.
 
 - Endpoint: `https://stock.quicktiny.cn/api/mcp` (Streamable HTTP, stateless JSON-RPC over POST; no stdio)
 - Auth: `Authorization: Bearer YOUR_API_KEY`, with a key from the [developer console](https://stock.quicktiny.cn/developer); gateways that reserve `Authorization` (for example Smithery) can send the same key as `X-API-Key: YOUR_API_KEY`
@@ -11,6 +11,10 @@ It is maintained by 杭州瞬微网络科技有限公司 (QuickTiny) and shares 
 - Not affiliated with Tushare
 
 ## Quick start
+
+For a compact, read-only market review, use `https://stock.quicktiny.cn/api/mcp?profile=review_lite` (8 tools). Keep the API key in your client’s credential store or in a local environment variable. Do not paste it into chat.
+
+Check both `isError` and `structuredContent.success`. When `meta.qualityWarnings` contains `response_truncated`, request a smaller batch. K-line items may supply `nextEndDate` to continue with older bars.
 
 Claude Code:
 
@@ -55,11 +59,11 @@ Tested on 2026-10-06 with Claude Code 2.1.284: tool discovery, `trading_calendar
 | Pro | 5,000 | 50 | ¥2,000 / 365 days | not paused |
 | Enterprise | 20,000 | 150 | ¥5,000 / 365 days | not paused |
 
-Each `tools/call` counts once, workflow tools included; `initialize`, `tools/list` and the manifest are free. Quota is per account across all keys and resets at 00:00 Beijing time. Prices are as of 2026-10-06; the [purchase page](https://stock.quicktiny.cn/membership?tab=apiQuota) is authoritative.
+Each admitted `tools/call` counts once, including a workflow. Invalid arguments rejected before execution do not count. `initialize`, `tools/list` and the manifest are free. Quota is per account across all keys and resets at 00:00 Beijing time. Prices are as of 2026-10-06; the [purchase page](https://stock.quicktiny.cn/membership?tab=apiQuota) is authoritative.
 
 ## Tools
 
-57 tools only read data. The 6 marked "writes" change only the caller's own watchlist and groups.
+60 tools only read data. The 6 marked "writes" change only the caller's own watchlist and groups.
 
 ### Market data
 
@@ -96,6 +100,8 @@ Each `tools/call` counts once, workflow tools included; `initialize`, `tools/lis
 - `sector_analysis`: sector rotation quadrants (momentum x strength)
 - `anomaly_detection`: exchange-rule price deviation alerts
 - `stock_screener`: screen by theme, industry, price, market cap, change, turnover and valuation
+- `exchange_monitor_list`: exchange monitoring windows and severe price-movement records
+- `stock_batch_dossier`: compact research data for up to 30 stocks per call
 
 ### Call auction
 
@@ -112,6 +118,7 @@ Each `tools/call` counts once, workflow tools included; `initialize`, `tools/lis
 - `news_hotlist`: financial news hot lists
 - `cls_news`: real-time newsflash filtered by keyword, stock, level and time
 - `briefings`: morning, midday, close and evening market briefings
+- `daily_review_summary`: daily market themes, sentiment and capital-flow summaries
 
 ### Events and calendars
 
@@ -159,7 +166,7 @@ Each `tools/call` counts once, workflow tools included; `initialize`, `tools/lis
 
 ## Profiles
 
-One server with the default `all` profile is enough for most agents. To narrow the tool list, append `?profile=` or send `X-MCP-Profile`: `short_term`, `fundamental`, `market_replay`, `stock_research`, `theme_research`, `auction_review`, `personal`, `user`, `workflows`, `all`.
+One server with the default `all` profile is enough for most agents. To narrow the tool list, append `?profile=` or send `X-MCP-Profile`: `review_lite`, `short_term`, `fundamental`, `market_replay`, `stock_research`, `theme_research`, `auction_review`, `personal`, `user`, `workflows`, `all`.
 
 ```text
 https://stock.quicktiny.cn/api/mcp?profile=market_replay

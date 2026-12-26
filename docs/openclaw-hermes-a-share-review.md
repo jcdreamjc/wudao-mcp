@@ -2,7 +2,7 @@
 
 This document explains how OpenClaw, Hermes, WorkBuddy, Codex and other AI Agents can use Wudao Data MCP to generate A-share market reviews.
 
-Wudao Data is an A-share stock data MCP Server (57 read-only tools plus 6 tools for the caller's own watchlist). It is designed for market research, post-market review, watchlist observation and structured data lookup. It does not execute trades or provide investment advice.
+Wudao Data is an A-share stock data MCP Server (60 read-only tools plus 6 tools for the caller's own watchlist). It is designed for market research, post-market review, watchlist observation and structured data lookup. It does not execute trades or provide investment advice.
 
 ## Why AI Agents Need Structured A-Share Data
 

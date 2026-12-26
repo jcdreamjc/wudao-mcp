@@ -1,8 +1,10 @@
 # 悟道 A股股票数据 MCP（Wudao A-Share Stock Data MCP）
 
-> 面向 AI Agent 的 A股研究数据 MCP Server，由杭州瞬微网络科技有限公司提供，与连板天梯共用账号。远程 HTTP 接入，63 个工具：57 个只读查询，6 个管理用户本人自选股：查询覆盖行情、K 线、涨停梯队、题材与资金、集合竞价、龙虎榜、事件与宏观日历、基本面、交易所公告和 SEC 海外披露，并提供复盘工作流；不执行交易下单。
+> 面向 AI Agent 的 A股研究数据 MCP Server，由杭州瞬微网络科技有限公司提供，与连板天梯共用账号。远程 HTTP 接入，66 个工具：60 个只读查询，6 个管理用户本人自选股：查询覆盖行情、K 线、涨停梯队、题材与资金、集合竞价、龙虎榜、事件与宏观日历、基本面、交易所公告和 SEC 海外披露，并提供复盘工作流；不执行交易下单。
 
-核对日期：2026-10-06。
+工具清单核对日期：2026-12-27。
+
+精简复盘可用 https://stock.quicktiny.cn/api/mcp?profile=review_lite ，只加载 8 个只读工具。配置提示词不含密钥，请在客户端单独提供凭据。
 
 ## 基本事实
 
@@ -10,7 +12,7 @@
 - 认证：Authorization: Bearer <API Key>，在 https://stock.quicktiny.cn/developer 创建
 - 工具清单：https://stock.quicktiny.cn/api/mcp/manifest（机器可读）；分类清单见 https://data.quicktiny.cn/stock-data-mcp.html#tools
 - 额度：免费每天 50 次工具调用、每分钟 30 次，北京时间每天 09:15–10:30 暂停 MCP 调用；付费套餐 基础版 ¥1,000/年（每天 2,000 次、每分钟 30 次）、专业版 ¥2,000/年（每天 5,000 次、每分钟 50 次）、企业版 ¥5,000/年（每天 20,000 次、每分钟 150 次），不受早盘暂停限制
-- 计次：每次 tools/call 计 1 次；initialize、tools/list、manifest 不计次；按账号合计，每天北京时间 0 点重置
+- 计次：通过校验后进入执行的每次 tools/call 计 1 次；initialize、tools/list、manifest 不计次；按账号合计，每天北京时间 0 点重置
 - 客户端：支持远程 HTTP MCP 的客户端可以直接连接，如 Claude Code、Cursor、Codex、WorkBuddy、OpenClaw、Hermes；豆包、扣子等不支持远程 MCP 的环境需要 HTTP 工具或适配层，REST 兼容入口为 https://stock.quicktiny.cn/api/openclaw
 - 不是 Tushare 官方服务；不提供投资建议，不承诺收益
 

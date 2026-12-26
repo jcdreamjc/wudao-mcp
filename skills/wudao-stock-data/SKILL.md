@@ -13,7 +13,7 @@ metadata:
 
 Use this Skill when the user wants to connect WorkBuddy, Codex, Claude, Cursor, OpenClaw, Hermes, Doubao/Coze-style workflows or a custom AI Agent to A-share stock data.
 
-Wudao Data is an MCP Server for A-share market research and review workflows: 57 read-only query tools plus 6 tools that manage the caller's own watchlist. It is designed for data lookup, market review, watchlist observation and research summaries. It does not execute trades or provide investment advice.
+Wudao Data is an MCP Server for A-share market research and review workflows: 60 read-only query tools plus 6 tools that manage the caller's own watchlist. It is designed for data lookup, market review, watchlist observation and research summaries. It does not execute trades or provide investment advice.
 
 ## MCP Server
 
@@ -99,9 +99,10 @@ When MCP is not available:
 
 ## Profiles
 
-Optional profiles can reduce tool scope:
+For a compact market review, select `review_lite`. The eight read-only tools include market replay, market breadth, price bars, themes and common follow-up queries. Other profiles are listed below.
 
 ```text
+https://stock.quicktiny.cn/api/mcp?profile=review_lite
 https://stock.quicktiny.cn/api/mcp?profile=short_term
 https://stock.quicktiny.cn/api/mcp?profile=fundamental
 https://stock.quicktiny.cn/api/mcp?profile=theme_research
