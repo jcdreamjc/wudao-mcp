@@ -99,6 +99,8 @@ When MCP is not available:
 
 ## Profiles
 
+Use `https://stock.quicktiny.cn/api/mcp?profile=router` for on-demand discovery. Call `discover_tools` with a query or up to three names to read their original definitions. With known arguments, use `call_tool` directly with `name` and `args`. Only set `confirmWrite: true` with explicit approval for the intended watchlist change. Preserve the original tool instructions and inspect data quality warnings.
+
 For a compact market review, select `review_lite`. The eight read-only tools include market replay, market breadth, price bars, themes and common follow-up queries. Other profiles are listed below.
 
 ```text

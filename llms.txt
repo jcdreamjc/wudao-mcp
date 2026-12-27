@@ -6,6 +6,8 @@
 
 精简复盘可用 https://stock.quicktiny.cn/api/mcp?profile=review_lite ，只加载 8 个只读工具。配置提示词不含密钥，请在客户端单独提供凭据。
 
+按需模式可连接 https://stock.quicktiny.cn/api/mcp?profile=router 。使用按需模式时，请保留 `?profile=router`。`discover_tools` 可按 `query` 搜索，也可按 `names` 读取 1 至 3 份原始定义，不计业务调用次数。已知参数时直接用 `call_tool` 传 `name` 和 `args`，业务计量规则与默认地址相同。只有用户明确确认修改本人自选的对象与动作后才可传 `confirmWrite=true`。部分客户端会在每次执行前询问授权。
+
 ## 基本事实
 
 - 服务入口：https://stock.quicktiny.cn/api/mcp（Streamable HTTP，无状态 JSON-RPC over POST；不提供 stdio）

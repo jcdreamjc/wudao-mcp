@@ -166,11 +166,21 @@ Each admitted `tools/call` counts once, including a workflow. Invalid arguments 
 
 ## Profiles
 
-One server with the default `all` profile is enough for most agents. To narrow the tool list, append `?profile=` or send `X-MCP-Profile`: `review_lite`, `short_term`, `fundamental`, `market_replay`, `stock_research`, `theme_research`, `auction_review`, `personal`, `user`, `workflows`, `all`.
+One server with the default `all` profile is enough for most agents. To narrow the tool list, append `?profile=` or send `X-MCP-Profile`: `router`, `review_lite`, `short_term`, `fundamental`, `market_replay`, `stock_research`, `theme_research`, `auction_review`, `personal`, `user`, `workflows`, `all`.
 
 ```text
 https://stock.quicktiny.cn/api/mcp?profile=market_replay
 ```
+
+## On-demand discovery
+
+Connect to `https://stock.quicktiny.cn/api/mcp?profile=router` to expose two stable tools. Keep the profile on every request. Permissions, daily allowances and data sources are the same as for native calls.
+
+1. Use `discover_tools` with `{"query":"竞价 题材"}` to search. Follow `nextOffset` for more results. Supply `{"names":["auction_theme_strength"]}` to get an original definition with its usage guidance and parameter bounds. Discovery does not consume a data call.
+2. If the parameters are known, invoke `call_tool` directly with `{"name":"trading_calendar","args":{"date":"2026-12-25"}}`. Check the protocol status, `isError`, structured success, actual date and quality warnings.
+3. The execution tool is write-capable. Only set `confirmWrite: true` after the user has explicitly confirmed a change to their own watchlist. Clients may request confirmation before every call. For a read-only review use `review_lite` instead.
+
+Keep the default URL for clients that expect a separate function per tool. Do not put keys in the URL or send them to a model.
 
 ## Fit
 
